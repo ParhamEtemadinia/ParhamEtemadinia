@@ -1,6 +1,7 @@
 <div align="center">
 
-<img src="./assets/parham-neon-mark.svg" width="220" alt="Parham neon monogram" /><br/>\n<img src="https://capsule-render.vercel.app/api?type=waving&color=0:070914,45:312e81,100:0891b2&height=190&section=header&text=PARHAM%20ETEMADINIA&fontSize=34&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=CODE%20%E2%80%A2%20PLAY%20%E2%80%A2%20IMPROVE&descAlignY=60&descSize=15" width="100%" />
+<img src="./assets/parham-neon-mark.svg" width="220" alt="Parham neon monogram" /><br/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:070914,45:312e81,100:0891b2&height=190&section=header&text=PARHAM%20ETEMADINIA&fontSize=34&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=CODE%20%E2%80%A2%20PLAY%20%E2%80%A2%20IMPROVE&descAlignY=60&descSize=15" width="100%" />
 
 <a href="https://github.com/ParhamEtemadinia"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=21&duration=2800&pause=900&color=9B8CFF&center=true&vCenter=true&width=650&lines=Software+Engineering+Student;Python+%7C+C%23+%7C+Embedded+Systems;Building+projects+and+learning+every+day;Welcome+to+my+digital+workshop!" alt="Typing introduction" /></a>
 

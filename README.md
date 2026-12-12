@@ -92,6 +92,7 @@ Learn continuously. Build thoughtfully. Improve every day.
 | Version Control | Git · GitHub | 🔹 Hands-on use |
 | Development | Visual Studio Code | 🔹 Hands-on use |
 | Engineering | Embedded Systems · Arduino concepts | 🟣 Exploring through projects |
+| Web / CMS | WordPress | 🟣 Learning & exploring |
 
 </div>
 

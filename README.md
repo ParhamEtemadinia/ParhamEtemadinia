@@ -92,21 +92,13 @@ Learn continuously. Build thoughtfully. Improve every day.
 
 </div>
 
-## 🤠 WILD WEST RUN // ARCADE
-
-<div align="center">
-
-[![Play Wild West Run](https://img.shields.io/badge/▶%20PLAY-WILD%20WEST%20RUN-7c3aed?style=for-the-badge&logo=gamepad&logoColor=white)](https://parhametemadinia.github.io/ParhamEtemadinia/)
-
-**A tiny arcade game, built into this profile project.** Use the arrow keys or WASD and beat your best score.
-
-</div>
-
 ## 🤠 PIXEL WEST // A LITTLE GAME INSPIRATION
 
 <div align="center">
 
-<a href="https://parhametemadinia.github.io/ParhamEtemadinia/" title="Play Wild West Run"><img src="./assets/pixel-western.svg" width="100%" alt="Click to play Wild West Run — pixel-art western cowboy and horse" /></a>
+<img src="./assets/pixel-western.svg" width="100%" alt="Pixel-art western cowboy and horse" />
+
+[![▶ PLAY](https://img.shields.io/badge/▶%20PLAY-WILD%20WEST%20RUN-7c3aed?style=for-the-badge&logo=gamepad&logoColor=white)](https://parhametemadnia.github.io/ParhamEtemadinia/)
 
 *Somewhere between the frontier and the next commit.*
 

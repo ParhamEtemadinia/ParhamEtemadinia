@@ -89,7 +89,7 @@ function drawHorse(x,y){
  // tail
  line(-36,-55,-55,-68,'#553b37',7);line(-55,-68,-66,-63,'#553b37',5);
  // rear and front legs with gallop swing
- const swing=onGround?Math.sin(frame*.38)*12:0;const slideLeg=crouch*13;const slideLeg=crouch*14;
+ const swing=onGround?Math.sin(frame*.38)*12:0;const slideLeg=crouch*14;
  line(-22,-29+slideLeg,-29+swing*.5-slideLeg*.45,-4,'#493338',8);line(-29+swing*.5-slideLeg*.45,-4,-34+swing*.5,0,'#493338',6);
  line(-2,-29+slideLeg,-2-swing*.5-slideLeg*.45,-4,'#493338',8);line(-2-swing*.5-slideLeg*.45,-4,3-swing*.5,0,'#493338',6);
  line(24,-28,29-swing*.5,-4,'#493338',8);line(29-swing*.5,-4,35-swing*.5,0,'#493338',6);

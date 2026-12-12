@@ -152,7 +152,7 @@ function loop(ts){if(!running)return;let dt=last===null?1:Math.min(Math.max((ts-
  draw();if(running)requestAnimationFrame(loop)
 }
 const startBtn=document.getElementById('start');startBtn.type='button';startBtn.addEventListener('click',e=>{e.preventDefault();if(!running)start()});startBtn.addEventListener('pointerup',e=>{if(e.pointerType==='touch'&&!running){e.preventDefault();start()}});
-document.getElementById('restart').addEventListener('click',start);
+document.getElementById('restart').addEventListener('click',()=>{running=false;start()});
 document.getElementById('jump').addEventListener('pointerdown',e=>{e.preventDefault();jump()});
 let canvasHoldTimer=null,canvasDidSlide=false;canvas.addEventListener('pointerdown',e=>{if(e.target!==canvas)return;e.preventDefault();canvasDidSlide=false;canvasHoldTimer=setTimeout(()=>{canvasDidSlide=true;beginSlide()},220);try{canvas.setPointerCapture(e.pointerId)}catch(_){}});function finishCanvasTouch(){if(canvasHoldTimer){clearTimeout(canvasHoldTimer);canvasHoldTimer=null;if(!canvasDidSlide)jump()}if(canvasDidSlide){endSlide();canvasDidSlide=false}}canvas.addEventListener('pointerup',finishCanvasTouch);canvas.addEventListener('pointercancel',finishCanvasTouch);
 document.addEventListener('keyup',e=>{if(e.code==='ArrowDown'||e.code==='KeyS')endSlide()});

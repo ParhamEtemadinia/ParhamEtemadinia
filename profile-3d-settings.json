@@ -1,0 +1,14 @@
+{
+  "type": "rainbow",
+  "fileName": "profile-custom-rainbow.svg",
+  "backgroundColor": "#070914",
+  "foregroundColor": "#dbeafe",
+  "strongColor": "#22d3ee",
+  "weakColor": "#a78bfa",
+  "radarColor": "#e879f9",
+  "growingAnimation": true,
+  "saturation": "65%",
+  "contribLightness": ["18%", "30%", "38%", "48%", "60%"],
+  "duration": "10s",
+  "hueRatio": -7
+}

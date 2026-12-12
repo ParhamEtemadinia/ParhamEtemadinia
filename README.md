@@ -50,6 +50,22 @@ Learn continuously. Build thoughtfully. Improve every day.
 
 </div>
 
+
+## 🎯 CURRENT FOCUS // WORKBENCH
+
+<div align="center">
+
+| ACTIVE TRACK | DETAILS |
+|---|---|
+| 🧭 Current direction | Strengthening programming fundamentals through practical projects |
+| 🧪 Exploring | C# · Python · Embedded Systems |
+| 🛠️ Workshop | Improving this profile, documenting work, and building small interactive experiences |
+| 🎯 Next milestone | Turn learning exercises into clearly documented, portfolio-ready projects |
+
+</div>
+
+> This is a living workbench: priorities evolve as new projects take shape.
+
 ## 🛠️ TECH STACK // CURRENT TOOLKIT
 
 <div align="center">
@@ -63,6 +79,23 @@ Learn continuously. Build thoughtfully. Improve every day.
 
 </div>
 
+
+## 🧩 SKILL MATRIX // WORKING KNOWLEDGE
+
+<div align="center">
+
+| AREA | TOOL / TOPIC | STATUS |
+|---|---|---|
+| Programming | C# | 🟣 Learning & practicing |
+| Programming | Python | 🟣 Learning & practicing |
+| Version Control | Git · GitHub | 🔹 Hands-on use |
+| Development | Visual Studio Code | 🔹 Hands-on use |
+| Engineering | Embedded Systems · Arduino concepts | 🟣 Exploring through projects |
+
+</div>
+
+*Statuses describe current learning exposure—not proficiency scores or certifications.*
+
 ## 🚀 FEATURED PROJECTS
 
 | Project | Overview |
@@ -70,6 +103,46 @@ Learn continuously. Build thoughtfully. Improve every day.
 | [Software Engineering Course Project](https://github.com/ParhamEtemadinia/mohandesi-narmafzar) | Course project with structured sessions, documentation, and engineering analysis. |
 | [C# Software Engineering Lab](https://github.com/ParhamEtemadinia/az-mohandesi-narmafzar-csharp-lab) | C# coursework and practical programming exercises. |
 | [Embedded Systems – Fire Detection](https://github.com/ParhamEtemadinia/EmbeddedsystemEhteragh) | Embedded-systems project focused on fire detection. |
+
+
+### 🗂️ PROJECT CARDS // QUICK ACCESS
+
+<div align="center">
+<table><tr>
+<td width="33%" align="center"><h3>🧠 Course Project</h3><sub>Software Engineering</sub><br/><br/>Structured coursework and engineering analysis.<br/><br/><a href="https://github.com/ParhamEtemadinia/mohandesi-narmafzar">OPEN REPOSITORY ↗</a></td>
+<td width="33%" align="center"><h3>⌨️ C# Lab</h3><sub>Programming Practice</sub><br/><br/>C# exercises and hands-on lab work.<br/><br/><a href="https://github.com/ParhamEtemadinia/az-mohandesi-narmafzar-csharp-lab">OPEN REPOSITORY ↗</a></td>
+<td width="33%" align="center"><h3>🔥 Fire Detection</h3><sub>Embedded Systems</sub><br/><br/>A practical embedded-systems project.<br/><br/><a href="https://github.com/ParhamEtemadinia/EmbeddedsystemEhteragh">OPEN REPOSITORY ↗</a></td>
+</tr></table>
+</div>
+
+### 🌟 PROJECT SPOTLIGHT // ENGINEERING IN PRACTICE
+
+<div align="center">
+
+<a href="https://github.com/ParhamEtemadinia/EmbeddedsystemEhteragh"><img src="https://img.shields.io/badge/FEATURED-Embedded%20Fire%20Detection-7c3aed?style=for-the-badge&logo=arduino&logoColor=white" alt="Featured embedded fire detection project"/></a>
+
+**Why it stands out:** connects software logic with a tangible engineering use case—embedded monitoring and fire detection.
+
+[Explore the project, source, and available documentation →](https://github.com/ParhamEtemadinia/EmbeddedsystemEhteragh)
+
+</div>
+
+
+## 🏆 WORKSHOP MILESTONES // ACHIEVEMENT WALL
+
+<div align="center">
+
+| UNLOCKED BY BUILDING | MILESTONE |
+|---|---|
+| 🧱 | Created a public developer profile and curated its presentation |
+| 🕹️ | Published a browser-based Wild West arcade mini-game |
+| 🐍 | Set up automated contribution-snake publishing |
+| 🌐 | Published a personal GitHub Pages experience |
+| 🧰 | Maintained public repositories for coursework and engineering projects |
+
+</div>
+
+*Milestones are based on visible repository work; no fabricated scores, certificates, or skill percentages.*
 
 ## 📊 GITHUB // LIVE TELEMETRY
 

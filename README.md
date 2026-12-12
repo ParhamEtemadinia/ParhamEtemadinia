@@ -77,6 +77,7 @@ Learn continuously. Build thoughtfully. Improve every day.
 ![GitHub](https://img.shields.io/badge/GitHub-111827?style=for-the-badge&logo=github&logoColor=white)
 ![Arduino](https://img.shields.io/badge/Embedded_Systems-0891B2?style=for-the-badge&logo=arduino&logoColor=white)
 ![VS Code](https://img.shields.io/badge/VS_Code-2563EB?style=for-the-badge&logo=visualstudiocode&logoColor=white)
+![WordPress](https://img.shields.io/badge/WordPress-21759B?style=for-the-badge&logo=wordpress&logoColor=white)
 
 </div>
 

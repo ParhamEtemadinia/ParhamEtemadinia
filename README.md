@@ -106,7 +106,7 @@ Learn continuously. Build thoughtfully. Improve every day.
 
 <div align="center">
 
-<img src="./assets/pixel-western.svg" width="100%" alt="Pixel-art western cowboy and horse under a neon night sky" />
+<a href="https://parhametemadinia.github.io/ParhamEtemadinia/" title="Play Wild West Run"><img src="./assets/pixel-western.svg" width="100%" alt="Click to play Wild West Run — pixel-art western cowboy and horse" /></a>
 
 *Somewhere between the frontier and the next commit.*
 

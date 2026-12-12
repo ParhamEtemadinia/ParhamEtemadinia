@@ -97,23 +97,32 @@ Learn continuously. Build thoughtfully. Improve every day.
 
 *Statuses describe current learning exposure—not proficiency scores or certifications.*
 
-## 🚀 FEATURED PROJECTS
-
-| Project | Overview |
-|---|---|
-| [Software Engineering Course Project](https://github.com/ParhamEtemadinia/mohandesi-narmafzar) | Course project with structured sessions, documentation, and engineering analysis. |
-| [C# Software Engineering Lab](https://github.com/ParhamEtemadinia/az-mohandesi-narmafzar-csharp-lab) | C# coursework and practical programming exercises. |
-| [Embedded Systems – Fire Detection](https://github.com/ParhamEtemadinia/EmbeddedsystemEhteragh) | Embedded-systems project focused on fire detection. |
-
-
-### 🗂️ PROJECT CARDS // QUICK ACCESS
+## 🚀 FEATURED PROJECTS // SELECTED BUILDS
 
 <div align="center">
-<table><tr>
-<td width="33%" align="center"><h3>🧠 Course Project</h3><sub>Software Engineering</sub><br/><br/>Structured coursework and engineering analysis.<br/><br/><a href="https://github.com/ParhamEtemadinia/mohandesi-narmafzar">OPEN REPOSITORY ↗</a></td>
-<td width="33%" align="center"><h3>⌨️ C# Lab</h3><sub>Programming Practice</sub><br/><br/>C# exercises and hands-on lab work.<br/><br/><a href="https://github.com/ParhamEtemadinia/az-mohandesi-narmafzar-csharp-lab">OPEN REPOSITORY ↗</a></td>
-<td width="33%" align="center"><h3>🔥 Fire Detection</h3><sub>Embedded Systems</sub><br/><br/>A practical embedded-systems project.<br/><br/><a href="https://github.com/ParhamEtemadinia/EmbeddedsystemEhteragh">OPEN REPOSITORY ↗</a></td>
-</tr></table>
+<table>
+<thead><tr><th>PROJECT</th><th>DOMAIN</th><th>WHAT IT COVERS</th><th>REPOSITORY</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>🧠 Software Engineering Course Project</strong></td>
+<td>Software Engineering</td>
+<td>Course project, structured sessions, documentation, and engineering analysis.</td>
+<td><a href="https://github.com/ParhamEtemadinia/mohandesi-narmafzar">VIEW SOURCE ↗</a></td>
+</tr>
+<tr>
+<td><strong>⌨️ Software Engineering Lab</strong></td>
+<td>C# · Programming</td>
+<td>Practical lab exercises and applied programming work.</td>
+<td><a href="https://github.com/ParhamEtemadinia/az-mohandesi-narmafzar-csharp-lab">VIEW SOURCE ↗</a></td>
+</tr>
+<tr>
+<td><strong>🔥 Fire Detection System</strong></td>
+<td>Embedded Systems</td>
+<td>Embedded engineering project focused on fire detection.</td>
+<td><a href="https://github.com/ParhamEtemadinia/EmbeddedsystemEhteragh">VIEW SOURCE ↗</a></td>
+</tr>
+</tbody>
+</table>
 </div>
 
 ### 🌟 PROJECT SPOTLIGHT // ENGINEERING IN PRACTICE

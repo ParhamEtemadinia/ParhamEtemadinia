@@ -82,7 +82,8 @@ function drawFence(o){
  line(4,-28,8,-27,'#8e5c4a',2);line(87,-9,91,-8,'#8e5c4a',2);
  ctx.restore();
 }
-function drawBarrel(o){let x=o.x;rounded(x,ground-29,30,30,7,'#a85e49','#713e3c');ctx.fillStyle='#e7b77d';ctx.fillRect(x+1,ground-23,28,4);ctx.fillRect(x+1,ground-9,28,4);ellipse(x+15,ground-28,14,4,'#d58a60')}\nfunction drawBird(o){const x=o.x,y=o.y,flap=Math.sin(frame*.32)*7;ctx.save();ctx.translate(x,y);ellipse(0,0,20,11,'#443347');ellipse(10,-3,9,8,'#5b4051');ctx.fillStyle='#f0b56d';ctx.beginPath();ctx.moveTo(18,-2);ctx.lineTo(29,2);ctx.lineTo(18,5);ctx.fill();ctx.fillStyle='#e6a36c';ctx.beginPath();ctx.moveTo(-2,0);ctx.quadraticCurveTo(-15,-18-flap,-25,-14);ctx.quadraticCurveTo(-18,0,-3,5);ctx.fill();ctx.fillStyle='#d98c64';ctx.beginPath();ctx.moveTo(-3,3);ctx.quadraticCurveTo(-15,18+flap,-24,14);ctx.quadraticCurveTo(-18,2,-3,-2);ctx.fill();ellipse(12,-5,2,2,'#fff2c9');ellipse(13,-5,1,1,'#302333');ctx.restore();}
+function drawBarrel(o){let x=o.x;rounded(x,ground-29,30,30,7,'#a85e49','#713e3c');ctx.fillStyle='#e7b77d';ctx.fillRect(x+1,ground-23,28,4);ctx.fillRect(x+1,ground-9,28,4);ellipse(x+15,ground-28,14,4,'#d58a60')}
+function drawBird(o){const x=o.x,y=o.y,flap=Math.sin(frame*.32)*7;ctx.save();ctx.translate(x,y);ellipse(0,0,20,11,'#443347');ellipse(10,-3,9,8,'#5b4051');ctx.fillStyle='#f0b56d';ctx.beginPath();ctx.moveTo(18,-2);ctx.lineTo(29,2);ctx.lineTo(18,5);ctx.fill();ctx.fillStyle='#e6a36c';ctx.beginPath();ctx.moveTo(-2,0);ctx.quadraticCurveTo(-15,-18-flap,-25,-14);ctx.quadraticCurveTo(-18,0,-3,5);ctx.fill();ctx.fillStyle='#d98c64';ctx.beginPath();ctx.moveTo(-3,3);ctx.quadraticCurveTo(-15,18+flap,-24,14);ctx.quadraticCurveTo(-18,2,-3,-2);ctx.fill();ellipse(12,-5,2,2,'#fff2c9');ellipse(13,-5,1,1,'#302333');ctx.restore();}
 function drawHorse(x,y){
  const bob=onGround?Math.sin(frame*.22)*2:0;ctx.save();ctx.translate(x,y+bob);
  // tail
@@ -131,7 +132,9 @@ function draw(){
  for(let i=0;i<25;i++){let x=((i*43-world*1.45)%940+940)%940;line(x,ground+3,x-3,ground-3,'#7b6648',2);line(x,ground+3,x+4,ground-4,'#7b6648',2)}
  if(!running&&!over){ctx.fillStyle='#603e49';ctx.font='bold 17px system-ui';ctx.textAlign='center';ctx.fillText('A NEW DAY ON THE FRONTIER',450,390)}
 }
-function jump(){if(!running){if(over)return;start();return}if(onGround&&!slideHeld){jumpV=-15.8;onGround=false}}\nfunction beginSlide(){if(!running){if(over)return;start()}slideHeld=true}\nfunction endSlide(){slideHeld=false}
+function jump(){if(!running){if(over)return;start();return}if(onGround&&!slideHeld){jumpV=-15.8;onGround=false}}
+function beginSlide(){if(!running){if(over)return;start()}slideHeld=true}
+function endSlide(){slideHeld=false}
 function start(){score=0;distance=0;speed=5.2;frame=0;world=0;obstacles=[];dust=[];spawn=75;horseY=ground;onGround=true;jumpV=0;slideHeld=false;running=true;over=false;overlay.classList.add('hidden');scoreEl.textContent='0';last=0;requestAnimationFrame(loop)}
 function end(){running=false;over=true;best=Math.max(best,score);bestEl.textContent=best;try{localStorage.setItem('wildWestBest',String(best))}catch(e){}overlayTitle.textContent='Ride over, cowboy!';overlayText.textContent='You rode '+score+' points across the frontier. Ready for another run?';document.getElementById('start').textContent='Ride again';overlay.classList.remove('hidden')}
 let last=0;
@@ -144,7 +147,7 @@ function loop(ts){if(!running)return;let dt=Math.min((ts-last)/16.67||1,2);last=
  dust.forEach(p=>{p.x+=p.vx*dt;p.y-=.2*dt;p.life-=dt;p.r*=.995});dust=dust.filter(p=>p.life>0);
  const hx=190,hy=horseY-10;
  for(const o of obstacles){let ox=o.x,ow=o.type==='fence'?94:30,oh=o.type==='fence'?43:30,oy=o.type==='fence'?ground-42:ground-29;
-   if(o.type==='bird'){if(!sliding&&hx+36>ox-16&&hx-30<ox+ow&&hy-23<o.y+12&&hy+3>o.y-10){end();break}}else if(hx+39>ox+8&&hx-35<ox+ow-7&&hy+4>oy+5&&hy-28<ground){end();break}
+   if(o.type==='bird'){if(!slideHeld&&hx+36>ox-16&&hx-30<ox+ow&&hy-23<o.y+12&&hy+3>o.y-10){end();break}}else if(hx+39>ox+8&&hx-35<ox+ow-7&&hy+4>oy+5&&hy-28<ground){end();break}
  }
  draw();if(running)requestAnimationFrame(loop)
 }
@@ -152,7 +155,8 @@ document.getElementById('start').addEventListener('click',()=>{if(over||!running
 document.getElementById('restart').addEventListener('click',start);
 document.getElementById('jump').addEventListener('pointerdown',e=>{e.preventDefault();jump()});
 canvas.addEventListener('pointerdown',e=>{e.preventDefault();jump()});
-document.addEventListener('keyup',e=>{if(e.code==='ArrowDown'||e.code==='KeyS')endSlide()});\ndocument.addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='ArrowUp'||e.code==='KeyW'){e.preventDefault();if(!running&&!over)start();else jump()}if(e.code==='ArrowDown'||e.code==='KeyS'){e.preventDefault();beginSlide()}if(e.code==='KeyR'){e.preventDefault();start()}});
+document.addEventListener('keyup',e=>{if(e.code==='ArrowDown'||e.code==='KeyS')endSlide()});
+document.addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='ArrowUp'||e.code==='KeyW'){e.preventDefault();if(!running&&!over)start();else jump()}if(e.code==='ArrowDown'||e.code==='KeyS'){e.preventDefault();beginSlide()}if(e.code==='KeyR'){e.preventDefault();start()}});
 draw();
 })();
 </script>

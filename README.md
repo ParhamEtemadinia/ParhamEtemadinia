@@ -160,6 +160,23 @@ Learn continuously. Build thoughtfully. Improve every day.
 
 <div align="center">
 
+### ⚡ PERSONAL PROGRESS // STARTING COUNTERS
+
+<table>
+<thead><tr><th>WORKSHOP METRIC</th><th>STARTING VALUE</th></tr></thead>
+<tbody>
+<tr><td>⭐ Stars Earned</td><td><strong>15</strong></td></tr>
+<tr><td>💻 Commits</td><td><strong>63</strong></td></tr>
+<tr><td>🔀 Pull Requests</td><td><strong>13</strong></td></tr>
+<tr><td>🧩 Issues</td><td><strong>21</strong></td></tr>
+</tbody>
+</table>
+
+<sub>Personal milestone counters with selected starting values. They are separate from GitHub's live statistics and will be updated as verified work and milestones are completed.</sub>
+
+<br/>
+
+
 <img height="165" src="https://github-readme-stats.vercel.app/api?username=ParhamEtemadinia&show_icons=true&hide_border=true&rank_icon=github&theme=tokyonight&bg_color=070914&title_color=9b8cff&icon_color=22d3ee&text_color=dbeafe&include_all_commits=true" alt="GitHub statistics" />
 <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=ParhamEtemadinia&layout=compact&hide_border=true&theme=tokyonight&bg_color=070914&title_color=9b8cff&text_color=dbeafe" alt="Most used languages" />
 

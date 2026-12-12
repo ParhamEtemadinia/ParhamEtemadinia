@@ -16,7 +16,7 @@ h1{font-size:clamp(26px,5vw,42px);line-height:1;margin:0;color:#ffe1a3;text-shad
 .sub{margin:9px 0 0;color:#e8c5b7;font-size:14px}
 .stats{display:flex;gap:9px}.stat{min-width:94px;padding:9px 13px;border:1px solid #e6b17c55;border-radius:14px;background:#1e1928;color:#f8c98d;font-size:11px;letter-spacing:.12em}.stat b{display:block;color:#fff4db;font-size:22px;letter-spacing:0;margin-top:2px}
 .stage{position:relative;margin:20px 0 14px;overflow:hidden;border:2px solid #d79c75;border-radius:18px;background:#f8b17f;box-shadow:inset 0 0 0 5px #452d3c,0 12px 35px #0e0a1677}
-canvas{display:block;width:100%;height:auto;aspect-ratio:900/420;touch-action:manipulation}
+canvas{display:block;width:100%;height:auto;aspect-ratio:900/460;touch-action:manipulation}
 .overlay{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;background:#21172c66;backdrop-filter:blur(2px)}
 .overlay.hidden{display:none}.message{max-width:440px;padding:20px 24px;border:1px solid #ffe0aa88;border-radius:18px;background:#2c2035eF;box-shadow:0 12px 35px #170f2477}.message h2{margin:0 0 8px;color:#ffe0a2;font-size:clamp(22px,4vw,32px)}.message p{margin:0 0 15px;color:#f2d5c6;line-height:1.55}
 button{border:1px solid #ffe0a2;border-radius:13px;padding:11px 17px;background:linear-gradient(180deg,#f6bd79,#d98062);color:#321e2d;font-weight:850;font-size:14px;cursor:pointer;box-shadow:0 4px 0 #8e4e50;touch-action:manipulation}
@@ -37,16 +37,16 @@ button:active{transform:translateY(3px);box-shadow:0 1px 0 #8e4e50}
  <div class="overlay" id="overlay"><div class="message"><h2 id="overlayTitle">The frontier is calling!</h2><p id="overlayText">Ride your horse through the colorful Wild West. Jump over fences, dodge obstacles, and see how far you can go.</p><button id="start">Start riding</button></div></div>
 </div>
 <div class="actions"><button id="jump">⬆ Jump</button><button id="restart">↻ Restart ride</button></div>
-<p class="hint">Press <strong>SPACE</strong> or <strong>↑</strong> to jump · On mobile, tap the game or Jump button.<br>Time your jumps carefully — the trail gets faster the farther you ride!</p>
+<p class="hint">Press <strong>SPACE</strong> / <strong>↑</strong> to jump · Hold <strong>↓</strong> / <strong>S</strong> or hold the screen to slide.<br>Jump fences, duck under low-flying birds, and ride farther as the trail speeds up!</p>
 <p class="credit">A little frontier arcade · Made with ♥ by <a href="https://github.com/ParhamEtemadinia" style="color:#ffd27a">Parham</a></p>
 </main>
 <script>
 (()=>{
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
-const W=900,H=420,ground=337;
+const W=900,H=460,ground=365;
 const scoreEl=document.getElementById('score'),bestEl=document.getElementById('best');
 const overlay=document.getElementById('overlay'),overlayTitle=document.getElementById('overlayTitle'),overlayText=document.getElementById('overlayText');
-let running=false,over=false,score=0,best=0,speed=5.2,frame=0,distance=0,obstacles=[],dust=[],clouds=[],spawn=80,horseY=ground,jumpV=0,onGround=true,world=0;
+let running=false,over=false,score=0,best=0,speed=5.2,frame=0,distance=0,obstacles=[],dust=[],clouds=[],spawn=80,horseY=ground,jumpV=0,onGround=true,world=0,slideHeld=false,slideUntil=0;
 try{best=Number(localStorage.getItem('wildWestBest')||0)}catch(e){} bestEl.textContent=best;
 for(let i=0;i<5;i++)clouds.push({x:i*230+30,y:45+(i%3)*37,s:.65+(i%3)*.18});
 const rand=(a,b)=>a+Math.random()*(b-a);
@@ -82,7 +82,7 @@ function drawFence(o){
  line(4,-28,8,-27,'#8e5c4a',2);line(87,-9,91,-8,'#8e5c4a',2);
  ctx.restore();
 }
-function drawBarrel(o){let x=o.x;rounded(x,ground-29,30,30,7,'#a85e49','#713e3c');ctx.fillStyle='#e7b77d';ctx.fillRect(x+1,ground-23,28,4);ctx.fillRect(x+1,ground-9,28,4);ellipse(x+15,ground-28,14,4,'#d58a60')}
+function drawBarrel(o){let x=o.x;rounded(x,ground-29,30,30,7,'#a85e49','#713e3c');ctx.fillStyle='#e7b77d';ctx.fillRect(x+1,ground-23,28,4);ctx.fillRect(x+1,ground-9,28,4);ellipse(x+15,ground-28,14,4,'#d58a60')}\nfunction drawBird(o){const x=o.x,y=o.y,flap=Math.sin(frame*.32)*7;ctx.save();ctx.translate(x,y);ellipse(0,0,20,11,'#443347');ellipse(10,-3,9,8,'#5b4051');ctx.fillStyle='#f0b56d';ctx.beginPath();ctx.moveTo(18,-2);ctx.lineTo(29,2);ctx.lineTo(18,5);ctx.fill();ctx.fillStyle='#e6a36c';ctx.beginPath();ctx.moveTo(-2,0);ctx.quadraticCurveTo(-15,-18-flap,-25,-14);ctx.quadraticCurveTo(-18,0,-3,5);ctx.fill();ctx.fillStyle='#d98c64';ctx.beginPath();ctx.moveTo(-3,3);ctx.quadraticCurveTo(-15,18+flap,-24,14);ctx.quadraticCurveTo(-18,2,-3,-2);ctx.fill();ellipse(12,-5,2,2,'#fff2c9');ellipse(13,-5,1,1,'#302333');ctx.restore();}
 function drawHorse(x,y){
  const bob=onGround?Math.sin(frame*.22)*2:0;ctx.save();ctx.translate(x,y+bob);
  // tail
@@ -125,20 +125,20 @@ function drawHorse(x,y){
 function drawDust(){dust.forEach(p=>{ellipse(p.x,p.y,p.r,p.r*.55,'#f5c18b99')})}
 function draw(){
  background();
- obstacles.forEach(o=>o.type==='fence'?drawFence(o):drawBarrel(o));
+ obstacles.forEach(o=>o.type==='fence'?drawFence(o):o.type==='bird'?drawBird(o):drawBarrel(o));
  drawDust();drawHorse(190,horseY);
  // foreground grass tufts
  for(let i=0;i<25;i++){let x=((i*43-world*1.45)%940+940)%940;line(x,ground+3,x-3,ground-3,'#7b6648',2);line(x,ground+3,x+4,ground-4,'#7b6648',2)}
  if(!running&&!over){ctx.fillStyle='#603e49';ctx.font='bold 17px system-ui';ctx.textAlign='center';ctx.fillText('A NEW DAY ON THE FRONTIER',450,390)}
 }
-function jump(){if(!running){if(over)return;start();return}if(onGround){jumpV=-15.8;onGround=false}}
-function start(){score=0;distance=0;speed=5.2;frame=0;world=0;obstacles=[];dust=[];spawn=75;horseY=ground;onGround=true;jumpV=0;running=true;over=false;overlay.classList.add('hidden');scoreEl.textContent='0';last=0;requestAnimationFrame(loop)}
+function jump(){if(!running){if(over)return;start();return}if(onGround&&!isSliding()){jumpV=-15.8;onGround=false}}\nfunction isSliding(){return slideHeld||frame<slideUntil}\nfunction beginSlide(){if(!running){if(over)return;start()}slideHeld=true}\nfunction endSlide(){slideHeld=false;slideUntil=frame+5}
+function start(){score=0;distance=0;speed=5.2;frame=0;world=0;obstacles=[];dust=[];spawn=75;horseY=ground;onGround=true;jumpV=0;slideHeld=false;slideUntil=0;running=true;over=false;overlay.classList.add('hidden');scoreEl.textContent='0';last=0;requestAnimationFrame(loop)}
 function end(){running=false;over=true;best=Math.max(best,score);bestEl.textContent=best;try{localStorage.setItem('wildWestBest',String(best))}catch(e){}overlayTitle.textContent='Ride over, cowboy!';overlayText.textContent='You rode '+score+' points across the frontier. Ready for another run?';document.getElementById('start').textContent='Ride again';overlay.classList.remove('hidden')}
 let last=0;
 function loop(ts){if(!running)return;let dt=Math.min((ts-last)/16.67||1,2);last=ts;frame+=dt;world+=speed*dt;distance+=speed*dt;score=Math.floor(distance/12);scoreEl.textContent=score;
  speed=Math.min(11.5,5.2+score*.012);
  if(!onGround){jumpV+=.72*dt;horseY+=jumpV*dt;if(horseY>=ground){horseY=ground;jumpV=0;onGround=true}}
- spawn-=dt;if(spawn<=0){let type=Math.random()<.67?'fence':'barrel';obstacles.push({x:W+30,type});spawn=rand(75,115)*Math.max(.7,6/speed)}
+ spawn-=dt;if(spawn<=0){let roll=Math.random();let type=roll<.48?'fence':roll<.68?'barrel':'bird';obstacles.push({x:W+30,type,y:ground-rand(86,112)});spawn=rand(66,102)*Math.max(.72,6/speed)}
  obstacles.forEach(o=>o.x-=speed*dt);obstacles=obstacles.filter(o=>o.x>-120);
  if(onGround&&frame%5<dt){dust.push({x:150+rand(-12,10),y:ground+rand(-5,5),r:rand(3,7),vx:-rand(1,3),life:20})}
  dust.forEach(p=>{p.x+=p.vx*dt;p.y-=.2*dt;p.life-=dt;p.r*=.995});dust=dust.filter(p=>p.life>0);
@@ -152,7 +152,7 @@ document.getElementById('start').addEventListener('click',()=>{if(over||!running
 document.getElementById('restart').addEventListener('click',start);
 document.getElementById('jump').addEventListener('pointerdown',e=>{e.preventDefault();jump()});
 canvas.addEventListener('pointerdown',e=>{e.preventDefault();jump()});
-document.addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='ArrowUp'||e.code==='KeyW'){e.preventDefault();if(!running&&!over)start();else jump()}if(e.code==='KeyR'){e.preventDefault();start()}});
+document.addEventListener('keyup',e=>{if(e.code==='ArrowDown'||e.code==='KeyS')endSlide()});\ndocument.addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='ArrowUp'||e.code==='KeyW'){e.preventDefault();if(!running&&!over)start();else jump()}if(e.code==='ArrowDown'||e.code==='KeyS'){e.preventDefault();beginSlide()}if(e.code==='KeyR'){e.preventDefault();start()}});
 draw();
 })();
 </script>

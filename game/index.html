@@ -50,7 +50,7 @@ let running=false,over=false,score=0,best=0,speed=5.2,frame=0,distance=0,obstacl
 try{best=Number(localStorage.getItem('wildWestBest')||0)}catch(e){} bestEl.textContent=best;
 for(let i=0;i<5;i++)clouds.push({x:i*230+30,y:45+(i%3)*37,s:.65+(i%3)*.18});
 const rand=(a,b)=>a+Math.random()*(b-a);
-function rounded(x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=3;ctx.stroke()}}
+function rounded(x,y,w,h,r,fill,stroke){r=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=3;ctx.stroke()}}
 function ellipse(x,y,rx,ry,color){ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=color;ctx.fill()}
 function line(x1,y1,x2,y2,color,width=3){ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.stroke()}
 function background(){
@@ -135,10 +135,10 @@ function draw(){
 function jump(){if(!running){if(over)return;start();return}if(onGround&&!slideHeld){jumpV=-15.8;onGround=false}}
 function beginSlide(){if(!running){if(over)return;start()}slideHeld=true}
 function endSlide(){slideHeld=false}
-function start(){score=0;distance=0;speed=5.2;frame=0;world=0;obstacles=[];dust=[];spawn=75;horseY=ground;onGround=true;jumpV=0;slideHeld=false;running=true;over=false;overlay.classList.add('hidden');scoreEl.textContent='0';last=0;requestAnimationFrame(loop)}
+function start(){if(running)return;score=0;distance=0;speed=5.2;frame=0;world=0;obstacles=[];dust=[];spawn=75;horseY=ground;onGround=true;jumpV=0;slideHeld=false;running=true;over=false;overlay.classList.add('hidden');scoreEl.textContent='0';last=null;draw();requestAnimationFrame(loop)}
 function end(){running=false;over=true;best=Math.max(best,score);bestEl.textContent=best;try{localStorage.setItem('wildWestBest',String(best))}catch(e){}overlayTitle.textContent='Ride over, cowboy!';overlayText.textContent='You rode '+score+' points across the frontier. Ready for another run?';document.getElementById('start').textContent='Ride again';overlay.classList.remove('hidden')}
 let last=0;
-function loop(ts){if(!running)return;let dt=Math.min((ts-last)/16.67||1,2);last=ts;frame+=dt;world+=speed*dt;distance+=speed*dt;score=Math.floor(distance/12);scoreEl.textContent=score;
+function loop(ts){if(!running)return;let dt=last===null?1:Math.min(Math.max((ts-last)/16.67,.25),2);last=ts;frame+=dt;world+=speed*dt;distance+=speed*dt;score=Math.floor(distance/12);scoreEl.textContent=score;
  speed=Math.min(11.5,5.2+score*.012);
  if(!onGround){jumpV+=.72*dt;horseY+=jumpV*dt;if(horseY>=ground){horseY=ground;jumpV=0;onGround=true}}
  spawn-=dt;if(spawn<=0){let roll=Math.random();let type=roll<.48?'fence':roll<.68?'barrel':'bird';obstacles.push({x:W+30,type,y:ground-rand(86,112)});spawn=rand(66,102)*Math.max(.72,6/speed)}
@@ -151,10 +151,10 @@ function loop(ts){if(!running)return;let dt=Math.min((ts-last)/16.67||1,2);last=
  }
  draw();if(running)requestAnimationFrame(loop)
 }
-document.getElementById('start').addEventListener('click',()=>{if(over||!running)start()});
+const startBtn=document.getElementById('start');startBtn.type='button';startBtn.addEventListener('click',e=>{e.preventDefault();if(!running)start()});startBtn.addEventListener('pointerup',e=>{if(e.pointerType==='touch'&&!running){e.preventDefault();start()}});
 document.getElementById('restart').addEventListener('click',start);
 document.getElementById('jump').addEventListener('pointerdown',e=>{e.preventDefault();jump()});
-canvas.addEventListener('pointerdown',e=>{e.preventDefault();jump()});
+let canvasHoldTimer=null,canvasDidSlide=false;canvas.addEventListener('pointerdown',e=>{if(e.target!==canvas)return;e.preventDefault();canvasDidSlide=false;canvasHoldTimer=setTimeout(()=>{canvasDidSlide=true;beginSlide()},220);try{canvas.setPointerCapture(e.pointerId)}catch(_){}});function finishCanvasTouch(){if(canvasHoldTimer){clearTimeout(canvasHoldTimer);canvasHoldTimer=null;if(!canvasDidSlide)jump()}if(canvasDidSlide){endSlide();canvasDidSlide=false}}canvas.addEventListener('pointerup',finishCanvasTouch);canvas.addEventListener('pointercancel',finishCanvasTouch);
 document.addEventListener('keyup',e=>{if(e.code==='ArrowDown'||e.code==='KeyS')endSlide()});
 document.addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='ArrowUp'||e.code==='KeyW'){e.preventDefault();if(!running&&!over)start();else jump()}if(e.code==='ArrowDown'||e.code==='KeyS'){e.preventDefault();beginSlide()}if(e.code==='KeyR'){e.preventDefault();start()}});
 draw();

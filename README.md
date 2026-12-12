@@ -98,7 +98,7 @@ Learn continuously. Build thoughtfully. Improve every day.
 
 <img src="./assets/pixel-western.svg" width="100%" alt="Pixel-art western cowboy and horse" />
 
-[![▶ PLAY](https://img.shields.io/badge/▶%20PLAY-WILD%20WEST%20RUN-7c3aed?style=for-the-badge&logo=gamepad&logoColor=white)](https://parhametemadnia.github.io/ParhamEtemadinia/)
+[![▶ PLAY](https://img.shields.io/badge/▶%20PLAY-WILD%20WEST%20RUN-7c3aed?style=for-the-badge&logo=gamepad&logoColor=white)](https://parhametemadinia.github.io/)
 
 *Somewhere between the frontier and the next commit.*
 

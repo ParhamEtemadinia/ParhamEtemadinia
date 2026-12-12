@@ -88,7 +88,7 @@ Learn continuously. Build thoughtfully. Improve every day.
 
 <div align="center">
 
-<img src="./profile-3d-contrib/profile-night-rainbow.svg" width="100%" alt="3D GitHub contribution calendar" />
+<img src="./profile-3d-contrib/profile-kawaii.svg" width="100%" alt="Kawaii pastel 3D GitHub contribution calendar" />
 
 </div>
 

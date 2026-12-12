@@ -92,11 +92,11 @@ Learn continuously. Build thoughtfully. Improve every day.
 
 </div>
 
-## 🎮 ARCADE // TAKE A BREAK
+## 🤠 WILD WEST RUN // ARCADE
 
 <div align="center">
 
-[![Play Neon Snake](https://img.shields.io/badge/▶%20PLAY-NEON%20SNAKE-7c3aed?style=for-the-badge&logo=gamepad&logoColor=white)](https://parhametemadinia.github.io/ParhamEtemadinia/)
+[![Play Wild West Run](https://img.shields.io/badge/▶%20PLAY-WILD%20WEST%20RUN-7c3aed?style=for-the-badge&logo=gamepad&logoColor=white)](https://parhametemadinia.github.io/ParhamEtemadinia/)
 
 **A tiny arcade game, built into this profile project.** Use the arrow keys or WASD and beat your best score.
 

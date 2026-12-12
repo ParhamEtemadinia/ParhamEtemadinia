@@ -1,6 +1,12 @@
 name: GitHub Profile 3D Contributions
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/profile-3d.yml"
+      - "conf/profile-3d-kawaii.json"
   schedule:
     - cron: "0 18 * * *"
   workflow_dispatch:

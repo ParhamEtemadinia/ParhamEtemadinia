@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parham's Neon Snake</title>
+<style>
+:root{color-scheme:dark;--bg:#070914;--panel:#11162a;--purple:#9b6cff;--cyan:#22d3ee;--text:#e8eaff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 0%,#252052 0%,#0b1021 48%,var(--bg) 100%);color:var(--text);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;padding:22px}
+main{width:min(94vw,620px);background:#0b1020;border:1px solid #6d4bd1;border-radius:20px;padding:22px;box-shadow:0 0 40px #6d4bd133}
+h1{margin:0;color:#c4b5fd;font-size:clamp(23px,5vw,34px)}p{color:#aab5d5;line-height:1.6}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.stats{display:flex;gap:10px}.stat{background:#151b34;border:1px solid #303b69;border-radius:10px;padding:9px 13px;color:var(--cyan)}
+canvas{display:block;width:100%;height:auto;margin:18px auto;border:1px solid #46518a;border-radius:12px;background:#070b18;image-rendering:pixelated}
+button{border:1px solid #8b5cf6;background:#25184b;color:#eee9ff;padding:11px 16px;border-radius:10px;font:inherit;cursor:pointer}button:hover{background:#3a2372}
+.controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.hint{text-align:center;font-size:12px}
+a{color:#67e8f9}
+</style></head>
+<body><main>
+<div class="top"><div><h1>NEON SNAKE.exe</h1><p>Collect the energy. Beat your best. Keep learning.</p></div>
+<div class="stats"><div class="stat">SCORE <b id="score">0</b></div><div class="stat">BEST <b id="best">0</b></div></div></div>
+<canvas id="board" width="480" height="480" aria-label="Snake game board"></canvas>
+<div class="controls"><button id="start">Start / Restart</button><button data-dir="up">↑</button><button data-dir="left">←</button><button data-dir="down">↓</button><button data-dir="right">→</button></div>
+<p class="hint">Use Arrow Keys or WASD. On touch screens, use the direction buttons. Press Space to restart.</p>
+<p class="hint">Built for fun by <a href="https://github.com/ParhamEtemadinia">Parham</a> · Purple × Cyan Edition</p>
+</main>
+<script>
+(()=>{const c=document.getElementById('board'),x=c.getContext('2d'),n=24,s=20,scoreEl=document.getElementById('score'),bestEl=document.getElementById('best');let snake,dir,next,food,score,best=0,timer,alive=false;
+const reset=()=>{snake=[{x:8,y:12},{x:7,y:12},{x:6,y:12}];dir={x:1,y:0};next={...dir};score=0;scoreEl.textContent=0;food={x:16,y:12};alive=true;draw();clearInterval(timer);timer=setInterval(tick,115)};
+function placeFood(){do{food={x:Math.floor(Math.random()*n),y:Math.floor(Math.random()*n)}}while(snake.some(p=>p.x===food.x&&p.y===food.y))}
+function draw(){x.fillStyle='#070b18';x.fillRect(0,0,480,480);x.strokeStyle='#131b35';for(let i=0;i<=n;i++){x.beginPath();x.moveTo(i*s,0);x.lineTo(i*s,480);x.stroke();x.beginPath();x.moveTo(0,i*s);x.lineTo(480,i*s);x.stroke()}
+x.fillStyle='#f0abfc';x.shadowColor='#e879f9';x.shadowBlur=14;x.fillRect(food.x*s+4,food.y*s+4,12,12);x.shadowBlur=0;
+snake.forEach((p,i)=>{x.fillStyle=i?'#7651dc':'#22d3ee';x.shadowColor=i?'#8b5cf6':'#22d3ee';x.shadowBlur=12;x.fillRect(p.x*s+2,p.y*s+2,16,16)});x.shadowBlur=0;
+if(!alive){x.fillStyle='#e9e7ff';x.textAlign='center';x.font='bold 22px monospace';x.fillText('NEON SNAKE',240,215);x.font='14px monospace';x.fillText(score?'Game over — press Start':'Press Start to play',240,248)}}
+function tick(){dir=next;const h={x:snake[0].x+dir.x,y:snake[0].y+dir.y};if(h.x<0||h.y<0||h.x>=n||h.y>=n||snake.some(p=>p.x===h.x&&p.y===h.y)){alive=false;clearInterval(timer);draw();return}snake.unshift(h);if(h.x===food.x&&h.y===food.y){score++;scoreEl.textContent=score;best=Math.max(best,score);bestEl.textContent=best;placeFood()}else snake.pop();draw()}
+function turn(d){if(d.x!==-dir.x||d.y!==-dir.y)next=d}
+document.addEventListener('keydown',e=>{const m={ArrowUp:{x:0,y:-1},w:{x:0,y:-1},ArrowDown:{x:0,y:1},s:{x:0,y:1},ArrowLeft:{x:-1,y:0},a:{x:-1,y:0},ArrowRight:{x:1,y:0},d:{x:1,y:0}};if(e.key===' '){e.preventDefault();reset()}if(m[e.key]){e.preventDefault();turn(m[e.key])}});
+document.querySelectorAll('[data-dir]').forEach(b=>b.addEventListener('click',()=>{const m={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}};turn(m[b.dataset.dir])}));
+document.getElementById('start').addEventListener('click',reset);bestEl.textContent=best;draw()})();
+</script></body></html>

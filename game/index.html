@@ -85,11 +85,11 @@ function drawFence(o){
 function drawBarrel(o){let x=o.x;rounded(x,ground-29,30,30,7,'#a85e49','#713e3c');ctx.fillStyle='#e7b77d';ctx.fillRect(x+1,ground-23,28,4);ctx.fillRect(x+1,ground-9,28,4);ellipse(x+15,ground-28,14,4,'#d58a60')}
 function drawBird(o){const x=o.x,y=o.y,flap=Math.sin(frame*.32)*7;ctx.save();ctx.translate(x,y);ellipse(0,0,20,11,'#443347');ellipse(10,-3,9,8,'#5b4051');ctx.fillStyle='#f0b56d';ctx.beginPath();ctx.moveTo(18,-2);ctx.lineTo(29,2);ctx.lineTo(18,5);ctx.fill();ctx.fillStyle='#e6a36c';ctx.beginPath();ctx.moveTo(-2,0);ctx.quadraticCurveTo(-15,-18-flap,-25,-14);ctx.quadraticCurveTo(-18,0,-3,5);ctx.fill();ctx.fillStyle='#d98c64';ctx.beginPath();ctx.moveTo(-3,3);ctx.quadraticCurveTo(-15,18+flap,-24,14);ctx.quadraticCurveTo(-18,2,-3,-2);ctx.fill();ellipse(12,-5,2,2,'#fff2c9');ellipse(13,-5,1,1,'#302333');ctx.restore();}
 function drawHorse(x,y){
- const bob=onGround?Math.sin(frame*.22)*2:0;ctx.save();ctx.translate(x,y+bob);
+ const crouch=slideBlend;const bob=onGround?Math.sin(frame*.22)*2*(1-crouch):0;ctx.save();ctx.translate(x,y+bob+crouch*24);ctx.scale(1,1-crouch*.38);
  // tail
  line(-36,-55,-55,-68,'#553b37',7);line(-55,-68,-66,-63,'#553b37',5);
  // rear and front legs with gallop swing
- const swing=onGround?Math.sin(frame*.38)*12:0;const slideLeg=crouch*14;
+ const swing=onGround?Math.sin(frame*.38)*12:0;const slideLeg=crouch*13;const slideLeg=crouch*14;
  line(-22,-29+slideLeg,-29+swing*.5-slideLeg*.45,-4,'#493338',8);line(-29+swing*.5-slideLeg*.45,-4,-34+swing*.5,0,'#493338',6);
  line(-2,-29+slideLeg,-2-swing*.5-slideLeg*.45,-4,'#493338',8);line(-2-swing*.5-slideLeg*.45,-4,3-swing*.5,0,'#493338',6);
  line(24,-28,29-swing*.5,-4,'#493338',8);line(29-swing*.5,-4,35-swing*.5,0,'#493338',6);
@@ -109,7 +109,8 @@ function drawHorse(x,y){
  rounded(-10,-72,34,13,5,'#623b42','#f2bd78');rounded(2,-79,17,9,4,'#8b4e45','#e7b77d');
  // rider legs
  line(4,-83,0,-103,'#4b3540',8);line(0,-103,15,-110,'#4b3540',7);
- // rider body
+ // rider body: lean forward while crouching
+ ctx.save();ctx.translate(crouch*13,crouch*17);ctx.rotate(crouch*.42);
  ctx.fillStyle='#355b61';ctx.beginPath();ctx.moveTo(-7,-119);ctx.lineTo(13,-122);ctx.lineTo(20,-94);ctx.lineTo(-2,-91);ctx.fill();
  // neck scarf
  line(4,-118,20,-111,'#e77f66',5);
@@ -120,7 +121,7 @@ function drawHorse(x,y){
  // arm and reins
  line(11,-116,28,-102,'#d99470',5);line(28,-102,56,-85,'#55383a',2);
  // bandana flutter
- ctx.fillStyle='#e77f66';ctx.beginPath();ctx.moveTo(-5,-118);ctx.lineTo(-20,-111);ctx.lineTo(-10,-107);ctx.fill();
+ ctx.fillStyle='#e77f66';ctx.beginPath();ctx.moveTo(-5,-118);ctx.lineTo(-20,-111);ctx.lineTo(-10,-107);ctx.fill();ctx.restore();
  ctx.restore();
 }
 function drawDust(){dust.forEach(p=>{ellipse(p.x,p.y,p.r,p.r*.55,'#f5c18b99')})}
@@ -138,22 +139,34 @@ function endSlide(){slideHeld=false}
 function start(){if(running)return;score=0;distance=0;speed=5.2;frame=0;world=0;obstacles=[];dust=[];spawn=75;horseY=ground;onGround=true;jumpV=0;slideHeld=false;running=true;over=false;overlay.classList.add('hidden');scoreEl.textContent='0';last=null;draw();requestAnimationFrame(loop)}
 function end(){running=false;over=true;best=Math.max(best,score);bestEl.textContent=best;try{localStorage.setItem('wildWestBest',String(best))}catch(e){}overlayTitle.textContent='Ride over, cowboy!';overlayText.textContent='You rode '+score+' points across the frontier. Ready for another run?';document.getElementById('start').textContent='Ride again';overlay.classList.remove('hidden')}
 let last=0;
-function loop(ts){if(!running)return;let dt=last===null?1:Math.min(Math.max((ts-last)/16.67,.25),2);last=ts;frame+=dt;world+=speed*dt;distance+=speed*dt;score=Math.floor(distance/12);scoreEl.textContent=score;
+function loop(ts){if(!running)return;let dt=last===null?1:Math.min(Math.max((ts-last)/16.67,.25),2);last=ts;frame+=dt;slideBlend+=( (slideHeld&&onGround?1:0)-slideBlend)*Math.min(1,.22*dt);world+=speed*dt;distance+=speed*dt;score=Math.floor(distance/12);scoreEl.textContent=score;
  speed=Math.min(11.5,5.2+score*.012);
  if(!onGround){jumpV+=.72*dt;horseY+=jumpV*dt;if(horseY>=ground){horseY=ground;jumpV=0;onGround=true}}
  spawn-=dt;if(spawn<=0){let roll=Math.random();let type=roll<.48?'fence':roll<.68?'barrel':'bird';obstacles.push({x:W+30,type,y:ground-rand(86,112)});spawn=rand(66,102)*Math.max(.72,6/speed)}
  obstacles.forEach(o=>o.x-=speed*dt);obstacles=obstacles.filter(o=>o.x>-120);
  if(onGround&&frame%5<dt){dust.push({x:150+rand(-12,10),y:ground+rand(-5,5),r:rand(3,7),vx:-rand(1,3),life:20})}
  dust.forEach(p=>{p.x+=p.vx*dt;p.y-=.2*dt;p.life-=dt;p.r*=.995});dust=dust.filter(p=>p.life>0);
- const hx=190,hy=horseY-10;
- for(const o of obstacles){let ox=o.x,ow=o.type==='fence'?94:30,oh=o.type==='fence'?43:30,oy=o.type==='fence'?ground-42:ground-29;
-   if(o.type==='bird'){const birdLeft=ox-20,birdRight=ox+30,birdTop=o.y-14,birdBottom=o.y+14;const playerLeft=hx-34,playerRight=hx+38;const playerTop=slideHeld?hy-8:hy-29,playerBottom=slideHeld?hy+8:hy+5;if(playerRight>birdLeft&&playerLeft<birdRight&&playerBottom>birdTop&&playerTop<birdBottom){end();break}}else if(hx+39>ox+8&&hx-35<ox+ow-7&&hy+4>oy+5&&hy-28<ground){end();break}
+ const hx=190,hy=horseY;
+ for(const o of obstacles){const ox=o.x,ow=o.type==='fence'?94:o.type==='bird'?52:30;
+   const playerLeft=hx-48,playerRight=hx+82;
+   if(playerRight>ox+4&&playerLeft<ox+ow-4){
+     if(o.type==='bird'){
+       const birdTop=o.y-15,birdBottom=o.y+15;
+       const riderTop=hy-(slideBlend>.55?76:158),riderBottom=hy-3;
+       if(riderBottom>birdTop&&riderTop<birdBottom){end();break}
+     }else{
+       const obstacleTop=o.type==='fence'?ground-42:ground-29;
+       const playerTop=hy-(slideBlend>.55?90:158),playerBottom=hy+4;
+       if(playerBottom>obstacleTop+5&&playerTop<ground){end();break}
+     }
+   }
  }
  draw();if(running)requestAnimationFrame(loop)
 }
 const startBtn=document.getElementById('start');startBtn.type='button';startBtn.addEventListener('click',e=>{e.preventDefault();if(!running)start()});startBtn.addEventListener('pointerup',e=>{if(e.pointerType==='touch'&&!running){e.preventDefault();start()}});
 document.getElementById('restart').addEventListener('click',()=>{running=false;start()});
-document.getElementById('jump').addEventListener('pointerdown',e=>{e.preventDefault();jump()});\nconst slideButton=document.getElementById('slide');slideButton.addEventListener('pointerdown',e=>{e.preventDefault();beginSlide();try{slideButton.setPointerCapture(e.pointerId)}catch(_){}});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>slideButton.addEventListener(ev,endSlide));
+document.getElementById('jump').addEventListener('pointerdown',e=>{e.preventDefault();jump()});
+const slideButton=document.getElementById('slide');slideButton.addEventListener('pointerdown',e=>{e.preventDefault();beginSlide();try{slideButton.setPointerCapture(e.pointerId)}catch(_){}});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>slideButton.addEventListener(ev,endSlide));
 let canvasHoldTimer=null,canvasDidSlide=false;canvas.addEventListener('pointerdown',e=>{if(e.target!==canvas)return;e.preventDefault();canvasDidSlide=false;canvasHoldTimer=setTimeout(()=>{canvasDidSlide=true;beginSlide()},220);try{canvas.setPointerCapture(e.pointerId)}catch(_){}});function finishCanvasTouch(){if(canvasHoldTimer){clearTimeout(canvasHoldTimer);canvasHoldTimer=null;if(!canvasDidSlide)jump()}if(canvasDidSlide){endSlide();canvasDidSlide=false}}canvas.addEventListener('pointerup',finishCanvasTouch);canvas.addEventListener('pointercancel',finishCanvasTouch);
 document.addEventListener('keyup',e=>{if(e.code==='ArrowDown'||e.code==='KeyS')endSlide()});
 document.addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='ArrowUp'||e.code==='KeyW'){e.preventDefault();if(!running&&!over)start();else jump()}if(e.code==='ArrowDown'||e.code==='KeyS'){e.preventDefault();beginSlide()}if(e.code==='KeyR'){e.preventDefault();start()}});

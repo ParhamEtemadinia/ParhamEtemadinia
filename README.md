@@ -160,10 +160,10 @@ Learn continuously. Build thoughtfully. Improve every day.
 
 <div align="center">
 
-### ⚡ PERSONAL PROGRESS // STARTING COUNTERS
+### ⚡ PERSONAL WORKSHOP COUNTERS
 
 <table>
-<thead><tr><th>WORKSHOP METRIC</th><th>STARTING VALUE</th></tr></thead>
+<thead><tr><th>METRIC</th><th>STARTING COUNT</th></tr></thead>
 <tbody>
 <tr><td>⭐ Stars Earned</td><td><strong>15</strong></td></tr>
 <tr><td>💻 Commits</td><td><strong>63</strong></td></tr>
@@ -172,12 +172,10 @@ Learn continuously. Build thoughtfully. Improve every day.
 </tbody>
 </table>
 
-<sub>Personal milestone counters with selected starting values. They are separate from GitHub's live statistics and will be updated as verified work and milestones are completed.</sub>
+<sub>Personal progress counters initialized at selected baseline values. These are not live GitHub account statistics; they are maintained separately and updated as project milestones are completed.</sub>
 
 <br/>
 
-
-<img height="165" src="https://github-readme-stats.vercel.app/api?username=ParhamEtemadinia&show_icons=true&hide_border=true&rank_icon=github&theme=tokyonight&bg_color=070914&title_color=9b8cff&icon_color=22d3ee&text_color=dbeafe&include_all_commits=true" alt="GitHub statistics" />
 <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=ParhamEtemadinia&layout=compact&hide_border=true&theme=tokyonight&bg_color=070914&title_color=9b8cff&text_color=dbeafe" alt="Most used languages" />
 
 [![GitHub Streak](https://streak-stats.demolab.com?user=ParhamEtemadinia&theme=tokyonight&hide_border=true&background=070914&ring=9b8cff&fire=22d3ee&currStreakLabel=9b8cff)](https://github.com/ParhamEtemadinia)

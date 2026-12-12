@@ -5,13 +5,18 @@
 <a href="https://github.com/ParhamEtemadinia"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=21&duration=2800&pause=900&color=9B8CFF&center=true&vCenter=true&width=650&lines=Software+Engineering+Student;Python+%7C+C%23+%7C+Embedded+Systems;Building+projects+and+learning+every+day;Welcome+to+my+digital+workshop!" alt="Typing introduction" /></a>
 
 [![GitHub](https://img.shields.io/badge/GitHub-ParhamEtemadinia-111827?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ParhamEtemadinia)
-[![Profile Views](https://komarev.com/ghpvc/?username=ParhamEtemadinia&style=for-the-badge&color=7c3aed&label=PROFILE+VISITS)](https://github.com/ParhamEtemadinia)
 
 </div>
 
 ---
 
 ## 🖥️ SYSTEM // ABOUT ME
+
+<div align="center">
+
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=16&duration=2200&pause=700&color=22D3EE&center=true&vCenter=true&width=720&lines=parham%40github%3A~%24+initializing+profile...;parham%40github%3A~%24+loading+projects...;parham%40github%3A~%24+status%3A+always+learning" alt="Animated terminal" />
+
+</div>
 
 ```text
 parham@github:~$ whoami
@@ -36,7 +41,10 @@ Learn continuously. Build thoughtfully. Improve every day.
 
 <div align="center">
 
-<img src="./assets/pixel-anime-companion.svg" width="210" alt="Original pixel-art anime companion" />
+<table><tr>
+<td align="center"><img src="./assets/pixel-anime-companion.svg" width="190" alt="Original pixel-art anime companion" /></td>
+<td align="center"><b>PROFILE VISITS</b><br/><br/><a href="https://github.com/ParhamEtemadinia"><img src="https://komarev.com/ghpvc/?username=ParhamEtemadinia&style=for-the-badge&color=7c3aed&label=VISITORS" alt="Profile visitor counter" /></a><br/><br/><sub>Thanks for stopping by!</sub></td>
+</tr></table>
 
 **Thanks for visiting my profile!** Every visit adds a little energy to the workshop.
 

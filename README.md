@@ -156,34 +156,6 @@ Learn continuously. Build thoughtfully. Improve every day.
 
 *Milestones are based on visible repository work; no fabricated scores, certificates, or skill percentages.*
 
-## 📊 GITHUB // LIVE TELEMETRY
-
-<div align="center">
-
-### ⚡ PERSONAL WORKSHOP COUNTERS
-
-<table>
-<thead><tr><th>METRIC</th><th>STARTING COUNT</th></tr></thead>
-<tbody>
-<tr><td>⭐ Stars Earned</td><td><strong>15</strong></td></tr>
-<tr><td>💻 Commits</td><td><strong>63</strong></td></tr>
-<tr><td>🔀 Pull Requests</td><td><strong>13</strong></td></tr>
-<tr><td>🧩 Issues</td><td><strong>21</strong></td></tr>
-</tbody>
-</table>
-
-<sub>Personal progress counters initialized at selected baseline values. These are not live GitHub account statistics; they are maintained separately and updated as project milestones are completed.</sub>
-
-<br/>
-
-<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=ParhamEtemadinia&layout=compact&hide_border=true&theme=tokyonight&bg_color=070914&title_color=9b8cff&text_color=dbeafe" alt="Most used languages" />
-
-[![GitHub Streak](https://streak-stats.demolab.com?user=ParhamEtemadinia&theme=tokyonight&hide_border=true&background=070914&ring=9b8cff&fire=22d3ee&currStreakLabel=9b8cff)](https://github.com/ParhamEtemadinia)
-
-<img src="https://gitshine.com/graph?username=ParhamEtemadinia&bg_color=070914&color=c4b5fd&line=22d3ee&point=e879f9&area=true&hide_border=true" width="100%" alt="GitHub contribution activity graph in neon violet and cyan" />
-
-</div>
-
 ## 🐍 CONTRIBUTION SNAKE
 
 <div align="center">

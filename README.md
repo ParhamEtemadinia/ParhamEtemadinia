@@ -84,14 +84,6 @@ Learn continuously. Build thoughtfully. Improve every day.
 
 </div>
 
-## 🧊 3D CONTRIBUTION UNIVERSE
-
-<div align="center">
-
-<img src="./profile-3d-contrib/profile-kawaii.svg" width="100%" alt="Kawaii pastel 3D GitHub contribution calendar" />
-
-</div>
-
 ## 🐍 CONTRIBUTION SNAKE
 
 <div align="center">

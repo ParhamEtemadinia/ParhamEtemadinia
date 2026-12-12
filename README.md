@@ -80,7 +80,7 @@ Learn continuously. Build thoughtfully. Improve every day.
 
 [![GitHub Streak](https://streak-stats.demolab.com?user=ParhamEtemadinia&theme=tokyonight&hide_border=true&background=070914&ring=9b8cff&fire=22d3ee&currStreakLabel=9b8cff)](https://github.com/ParhamEtemadinia)
 
-<img src="./profile-3d-contrib/profile-custom-rainbow.svg" width="100%" alt="Isometric 3D GitHub contribution calendar in neon violet and cyan" />
+<img src="https://gitshine.com/graph?username=ParhamEtemadinia&bg_color=070914&color=c4b5fd&line=22d3ee&point=e879f9&area=true&hide_border=true" width="100%" alt="GitHub contribution activity graph in neon violet and cyan" />
 
 </div>
 

@@ -123,6 +123,12 @@ Learn continuously. Build thoughtfully. Improve every day.
 <td>Embedded engineering project focused on fire detection.</td>
 <td><a href="https://github.com/ParhamEtemadinia/EmbeddedsystemEhteragh">VIEW SOURCE ↗</a></td>
 </tr>
+<tr>
+<td><strong>🌲 FOREST RIDE — A Quiet Trail</strong></td>
+<td>HTML5 · Canvas · JavaScript</td>
+<td>Atmospheric browser cycling game with procedural forest scenery, weather/time settings, ambient audio, and terrain-driven jumps.</td>
+<td><a href="https://github.com/ParhamEtemadinia/Bike-">VIEW SOURCE ↗</a> · <a href="https://parhametemadinia.github.io/Bike-/">PLAY ↗</a></td>
+</tr>
 </tbody>
 </table>
 </div>

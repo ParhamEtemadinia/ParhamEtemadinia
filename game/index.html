@@ -23,15 +23,6 @@ button{border:1px solid #ffe0a2;border-radius:13px;padding:11px 17px;background:
 button:active{transform:translateY(3px);box-shadow:0 1px 0 #8e4e50}
 .actions{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}.hint{text-align:center;color:#e3c2b8;font-size:13px;line-height:1.6;margin:13px 0 4px}.hint strong{color:#ffe0a2}
 .credit{text-align:center;color:#bd9ca8;font-size:11px;margin:12px 0 0}
-
-/* Profile workbench terminal — intentionally client-side and command-limited */
-.terminal{margin:18px 0 8px;padding:16px;border:1px solid #9b8cff66;border-radius:18px;background:linear-gradient(145deg,#151323,#21172c);box-shadow:0 10px 28px #08061155;color:#d9faff;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
-.terminal-head{display:flex;justify-content:space-between;gap:12px;align-items:center;color:#b9a7ff;font-size:12px;letter-spacing:.12em;margin-bottom:10px}
-.term-output{min-height:104px;max-height:190px;overflow:auto;white-space:pre-wrap;line-height:1.55;font-size:13px;color:#c9f4f4;padding:10px;border-radius:10px;background:#090914aa}
-.term-form{display:flex;gap:8px;margin-top:10px}.term-form input{flex:1;min-width:0;background:#0b0b16;color:#f5f3ff;border:1px solid #5b4b8a;border-radius:10px;padding:11px;font:inherit}.term-form button{white-space:nowrap}
-.term-secret{display:none;margin-top:12px;padding:12px;border:1px dashed #e879f9;border-radius:12px;color:#ffd9fb;text-align:center;background:#7c3aed18}.term-secret.revealed{display:block;animation:secretGlow 1.4s ease-in-out infinite alternate}
-@keyframes secretGlow{from{box-shadow:0 0 4px #e879f944}to{box-shadow:0 0 22px #e879f988}}
-@media(max-width:520px){.term-form{flex-direction:column}.term-form button{width:100%}}
 @media(max-width:560px){body{padding:10px}main{border-radius:19px}.stats{width:100%}.stat{flex:1}.sub{font-size:12px}.hint{font-size:12px}}
 </style>
 </head>
@@ -47,14 +38,6 @@ button:active{transform:translateY(3px);box-shadow:0 1px 0 #8e4e50}
 </div>
 <div class="actions"><button id="slide" aria-label="Slide">⬇ Slide</button><button id="jump">⬆ Jump</button><button id="restart">↻ Restart ride</button></div>
 <p class="hint">Press <strong>SPACE</strong> / <strong>↑</strong> to jump · Hold <strong>↓</strong> / <strong>S</strong> or hold the screen to slide.<br>Jump fences, duck under low-flying birds, and ride farther as the trail speeds up!</p>
-
-<section class="terminal" aria-label="Interactive profile terminal">
- <div class="terminal-head"><span>PARHAM:// WORKSHOP TERMINAL</span><span>● ONLINE</span></div>
- <div id="termOutput" class="term-output" role="log" aria-live="polite">Welcome to the workshop, traveler.
-Type <b>help</b> to see available commands.</div>
- <form id="termForm" class="term-form"><input id="termInput" autocomplete="off" spellcheck="false" aria-label="Terminal command" placeholder="enter command…"><button type="submit">RUN ↗</button></form>
- <div id="termSecret" class="term-secret">✦ SECRET UNLOCKED ✦<br>There’s always another frontier. Keep exploring, keep building. — P</div>
-</section>
 <p class="credit">A little frontier arcade · Made with ♥ by <a href="https://github.com/ParhamEtemadinia" style="color:#ffd27a">Parham</a></p>
 </main>
 <script>
@@ -187,21 +170,7 @@ const slideButton=document.getElementById('slide');slideButton.addEventListener(
 let canvasHoldTimer=null,canvasDidSlide=false;canvas.addEventListener('pointerdown',e=>{if(e.target!==canvas)return;e.preventDefault();canvasDidSlide=false;canvasHoldTimer=setTimeout(()=>{canvasDidSlide=true;beginSlide()},220);try{canvas.setPointerCapture(e.pointerId)}catch(_){}});function finishCanvasTouch(){if(canvasHoldTimer){clearTimeout(canvasHoldTimer);canvasHoldTimer=null;if(!canvasDidSlide)jump()}if(canvasDidSlide){endSlide();canvasDidSlide=false}}canvas.addEventListener('pointerup',finishCanvasTouch);canvas.addEventListener('pointercancel',finishCanvasTouch);
 document.addEventListener('keyup',e=>{if(e.code==='ArrowDown'||e.code==='KeyS')endSlide()});
 document.addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='ArrowUp'||e.code==='KeyW'){e.preventDefault();if(!running&&!over)start();else jump()}if(e.code==='ArrowDown'||e.code==='KeyS'){e.preventDefault();beginSlide()}if(e.code==='KeyR'){e.preventDefault();start()}});
-
- // A playful command palette, not a system shell.
- const termForm=document.getElementById('termForm'),termInput=document.getElementById('termInput'),termOutput=document.getElementById('termOutput'),termSecret=document.getElementById('termSecret');
- function termWrite(text){termOutput.textContent+='\n> '+text;termOutput.scrollTop=termOutput.scrollHeight}
- termForm.addEventListener('submit',e=>{e.preventDefault();const cmd=termInput.value.trim().toLowerCase();if(!cmd)return;termWrite(cmd);termInput.value='';switch(cmd){
- case'help':termWrite('Commands: help · about · projects · play · secret · clear');break;
- case'about':termWrite('Parham — Software Engineering student exploring C#, Python, embedded systems, and practical builds.');break;
- case'projects':termWrite('Course project | C# lab | Embedded fire-detection project. Visit github.com/ParhamEtemadinia');break;
- case'play':termWrite('Launching the frontier arcade…');document.getElementById('start').click();document.querySelector('.stage').scrollIntoView({behavior:'smooth',block:'center'});break;
- case'secret':termSecret.classList.add('revealed');termWrite('Hidden frontier unlocked. A little curiosity goes a long way ✦');break;
- case'clear':termOutput.textContent='Workshop terminal cleared. Type help to begin.';break;
- default:termWrite('Command not found. Try help')
- }});
-
- draw();
+draw();
 })();
 </script>
 </body>

@@ -103,29 +103,33 @@ Learn continuously. Build thoughtfully. Improve every day.
 
 <div align="center">
 <table>
-<thead><tr><th>PROJECT</th><th>DOMAIN</th><th>WHAT IT COVERS</th><th>REPOSITORY</th></tr></thead>
+<thead><tr><th>PROJECT</th><th>DOMAIN</th><th>نام فارسی درس</th><th>WHAT IT COVERS</th><th>REPOSITORY</th></tr></thead>
 <tbody>
 <tr>
 <td><strong>🧠 Software Engineering Course Project</strong></td>
 <td>Software Engineering</td>
+<td>درس مهندسی نرم‌افزار</td>
 <td>Course project, structured sessions, documentation, and engineering analysis.</td>
 <td><a href="https://github.com/ParhamEtemadinia/mohandesi-narmafzar">VIEW SOURCE ↗</a></td>
 </tr>
 <tr>
 <td><strong>⌨️ Software Engineering Lab</strong></td>
 <td>C# · Programming</td>
+<td>آزمایشگاه مهندسی نرم‌افزار</td>
 <td>Practical lab exercises and applied programming work.</td>
 <td><a href="https://github.com/ParhamEtemadinia/az-mohandesi-narmafzar-csharp-lab">VIEW SOURCE ↗</a></td>
 </tr>
 <tr>
 <td><strong>🔥 Fire Detection System</strong></td>
 <td>Embedded Systems</td>
+<td>درس سیستم‌های نهفته و بی‌درنگ</td>
 <td>Embedded engineering project focused on fire detection.</td>
 <td><a href="https://github.com/ParhamEtemadinia/EmbeddedsystemEhteragh">VIEW SOURCE ↗</a></td>
 </tr>
 <tr>
 <td><strong>🌲 FOREST RIDE — A Quiet Trail</strong></td>
 <td>HTML5 · Canvas · JavaScript</td>
+<td>—</td>
 <td>Atmospheric browser cycling game with procedural forest scenery, weather/time settings, ambient audio, and terrain-driven jumps.</td>
 <td><a href="https://github.com/ParhamEtemadinia/Bike-">VIEW SOURCE ↗</a> · <a href="https://parhametemadinia.github.io/Bike-/">PLAY ↗</a></td>
 </tr>
